@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a43"><meta name="description" content="Aplikasi kewangan peribadi untuk rekod pendapatan, perbelanjaan dan simpanan.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Kewangan Saya</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><p class="eyebrow">PENGURUSAN KEWANGAN</p><h1>Kewangan Saya</h1><p class="muted">Rekod duit masuk, duit keluar dan simpanan.</p></div><button id="installBtn" class="install" hidden>＋ Install</button></header>
+<main>
+<section class="monthbar"><label for="month">Bulan laporan</label><input id="month" type="month"></section>
+<section class="cards">
+ <article class="balance"><span>Baki bersih bulan ini</span><strong id="balance">RM0.00</strong><small id="balanceNote">Pendapatan − perbelanjaan</small></article>
+ <article><span>Jumlah pendapatan</span><strong class="green" id="income">RM0.00</strong></article>
+ <article><span>Jumlah perbelanjaan</span><strong class="red" id="expense">RM0.00</strong></article>
+</section>
+<section class="panel"><div class="sectionhead"><div><p class="eyebrow">TRANSAKSI</p><h2>Tambah rekod</h2></div></div>
+<form id="txForm">
+ <div class="twocol"><label>Jenis<select id="type"><option value="expense">Perbelanjaan</option><option value="income">Pendapatan</option></select></label><label>Tarikh<input id="date" type="date" required></label></div>
+ <label>Butiran<input id="note" maxlength="70" placeholder="Contoh: Gaji / barang dapur" required></label>
+ <div class="twocol"><label>Kategori<select id="category"><option>Gaji</option><option>Elaun / OT</option><option>Makanan</option><option>Rumah</option><option>Bil & Internet</option><option>Pengangkutan</option><option>Anak & keluarga</option><option>Hutang / ansuran</option><option>Simpanan</option><option>Lain-lain</option></select></label><label>Jumlah (RM)<input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label></div>
+ <button class="primary" type="submit">Simpan transaksi</button>
+</form></section>
+<section class="panel"><div class="sectionhead"><div><p class="eyebrow">RINGKASAN</p><h2>Had perbelanjaan</h2></div></div>
+ <div class="budgetrow"><label for="budget">Bajet bulanan (RM)</label><input id="budget" type="number" min="0" step="1" placeholder="Contoh: 2000"></div><div class="progress"><i id="progressFill"></i></div><p class="muted" id="budgetText">Tetapkan bajet untuk lihat penggunaan.</p>
+</section>
+<section class="panel"><div class="sectionhead"><div><p class="eyebrow">SEJARAH</p><h2>Senarai transaksi</h2></div><button id="exportBtn" class="secondary">Eksport CSV</button></div><div id="transactions" class="transactions"><p class="muted">Belum ada transaksi.</p></div></section>
+<section class="panel tools"><h2>Sandaran data</h2><p class="muted">Data disimpan dalam browser telefon ini. Eksport fail JSON untuk sandaran atau pindah ke telefon lain.</p><div class="twocol"><button id="backupBtn" class="secondary">Muat turun sandaran</button><label class="filebtn">Import sandaran<input id="importFile" type="file" accept="application/json"></label></div><button id="clearBtn" class="danger ghost">Padam semua rekod</button></section>
+</main><footer>Data peribadi anda disimpan pada peranti ini sahaja. Buat sandaran secara berkala.</footer>
+<script src="app.js"></script>
+</body></html>
